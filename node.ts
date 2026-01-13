@@ -113,9 +113,15 @@ const signedTransaction = await signTransactionMessageWithSigners(
   transactionMessage
 );
 
+// Assert the transaction has blockhash lifetime for sendAndConfirmTransactionFactory
+const signedTransactionWithBlockhashLifetime =
+  signedTransaction as typeof signedTransaction & {
+    lifetimeConstraint: { lastValidBlockHeight: bigint };
+  };
+
 // Send and confirm transaction
 await sendAndConfirmTransactionFactory({ rpc, rpcSubscriptions })(
-  signedTransaction,
+  signedTransactionWithBlockhashLifetime,
   { commitment: "confirmed", skipPreflight: true }
 );
 
